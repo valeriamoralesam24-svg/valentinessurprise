@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine’s Surprise ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background: linear-gradient(to bottom, black, #4b0000, #8b0000);
+    color:white;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.hidden{display:none;}
+
+h1{font-size:45px;}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    margin:15px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    background-color:darkred;
+    color:white;
+    transition:0.3s;
+}
+button:hover{background:red;}
+
+/* MENSAJE ROJO */
+.messageBox{
+    position:fixed;
+    top:30%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background:#8b0000;
+    padding:25px 40px;
+    border-radius:15px;
+    box-shadow:0 0 20px red;
+    z-index:1000;
+}
+
+/* CORAZONES */
+.pixelHeart{
+    position:absolute;
+    font-size:25px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-600px); opacity:0;}
+}
+
+/* CORAZÓN GRANDE DE FONDO */
+.bigHeart{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:250px;
+    opacity:0.08;
+    z-index:-1;
+}
+
+/* IMAGEN FINAL */
+.finalImage{
+    width:400px;
+    border-radius:25px;
+    box-shadow:0 0 30px red;
+    margin-top:20px;
+}
+
+/* PANTALLA ROJA */
+.redScreen{
+    background:red !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENSAJE -->
+<div id="message" class="messageBox hidden">
+<p id="messageText"></p>
+<button onclick="closeMessage()">Cerrar 💋</button>
+</div>
+
+<!-- INICIO -->
+<div id="home">
+<h1>Les tengo una sorpresa ❤️</h1>
+<p>
+porque aunque no me gusta la programación por ustedes haría cualquier cosa.  
+<br><br>
+<b>ATT: Ale 💋</b>
+</p>
+<button onclick="startAriel()">Ariel 💗</button>
+<button onclick="startItzel()">Itzel 💗</button>
+</div>
+
+<!-- ARIEL -->
+<div id="ariel" class="hidden">
+<h1>Ariel ❤️</h1>
+
+<p>¿me amas también?</p>
+<button onclick="nextA1()">sí</button>
+<button onclick="showMessage('me eh ofendido 😔 intenta otra vez')">no</button>
+
+<div id="a2" class="hidden">
+<p>¿confías en mi?</p>
+<button onclick="nextA2()">sí</button>
+<button onmouseover="move(this)">no</button>
+</div>
+
+<div id="a3" class="hidden">
+<p>¿me quieres aunque me queje del ser masculino?</p>
+<button onclick="finishAriel()">sí</button>
+<button onclick="this.innerText='ni modo 🤷🏻‍♀️'">no</button>
+</div>
+</div>
+
+<!-- ITZEL -->
+<div id="itzel" class="hidden">
+<h1>Itzel ❤️</h1>
+
+<p>¿qué opinas de mi programación?</p>
+<button onclick="nextI1()">increíble</button>
+<button onclick="showMessage('respuesta incorrecta 😌')">más o menos</button>
+
+<div id="i2" class="hidden">
+<p>¿tú también me amas?</p>
+<button onclick="nextI2()">obvio</button>
+<button onclick="showMessage('no acepto esa respuesta 🤨')">a veces</button>
+</div>
+
+<div id="i3" class="hidden">
+<p>¿rechazarías mi última pregunta?</p>
+<button onmouseover="move(this)">cómo crees</button>
+<button onclick="finishItzel()">no tienes opción</button>
+</div>
+</div>
+
+<!-- SECCIÓN FINAL -->
+<div id="finalSection" class="hidden">
+<div class="bigHeart">❤️</div>
+<img src="foto.jpeg" class="finalImage">
+<h1>DO YOU WANT TO BE MY VALENTINES? ❤️</h1>
+<button onclick="finalYes()">YES 💘</button>
+<button id="noBtn" onmouseover="move(this)">No</button>
+</div>
+
+<script>
+
+let arielDone=false;
+let itzelDone=false;
+
+/* MENSAJES */
+function showMessage(text){
+document.getElementById("messageText").innerText=text;
+document.getElementById("message").classList.remove("hidden");
+}
+function closeMessage(){
+document.getElementById("message").classList.add("hidden");
+}
+
+/* INICIO */
+function startAriel(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("ariel").classList.remove("hidden");
+}
+
+function startItzel(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("itzel").classList.remove("hidden");
+}
+
+/* ARIEL */
+function nextA1(){ document.getElementById("a2").classList.remove("hidden"); }
+function nextA2(){ document.getElementById("a3").classList.remove("hidden"); }
+
+function finishAriel(){
+arielDone=true;
+showMessage("perfecto 💅🏼 ahora falta la otra");
+resetToHome();
+}
+
+/* ITZEL */
+function nextI1(){ document.getElementById("i2").classList.remove("hidden"); }
+function nextI2(){ document.getElementById("i3").classList.remove("hidden"); }
+
+function finishItzel(){
+itzelDone=true;
+showMessage("okaaaaay 😌 falta la otra");
+resetToHome();
+}
+
+/* REGRESAR AL INICIO */
+function resetToHome(){
+setTimeout(()=>{
+document.getElementById("ariel").classList.add("hidden");
+document.getElementById("itzel").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+
+if(arielDone && itzelDone){
+startFinal();
+}
+},1500);
+}
+
+/* FINAL */
+function startFinal(){
+document.body.classList.add("redScreen");
+document.getElementById("home").classList.add("hidden");
+
+setTimeout(()=>{
+document.getElementById("finalSection").classList.remove("hidden");
+startHearts();
+},1000);
+}
+
+function startHearts(){
+let interval=setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="pixelHeart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.bottom="0px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+},200);
+}
+
+/* BOTÓN NO */
+function move(btn){
+btn.style.position="absolute";
+btn.style.left=Math.random()*window.innerWidth+"px";
+btn.style.top=Math.random()*window.innerHeight+"px";
+}
+
+/* YES FINAL */
+function finalYes(){
+document.body.classList.remove("redScreen");
+document.getElementById("finalSection").innerHTML=
+"<h1 style='margin-top:200px;'>GRACIAS ❤️</h1>";
+}
+
+</script>
+
+</body>
+</html>
